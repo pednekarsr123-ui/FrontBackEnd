@@ -1,0 +1,557 @@
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --bg-dark: #0f1724;
+  --bg-darker: #071026;
+  --bg-card: #1e293b;
+  --text-light: #e6eef8;
+  --text-muted: #cbd5e1;
+  --text-gray: #94a3b8;
+  --border-color: rgba(71, 85, 105, 0.4);
+  --border-light: rgba(99, 102, 241, 0.2);
+  --error-color: #fca5a5;
+  --success-color: #86efac;
+  --transition-fast: all 0.2s ease;
+  --transition-smooth: all 0.3s ease;
+  --shadow-lg: 0 20px 50px rgba(2, 6, 23, 0.8);
+  --shadow-md: 0 8px 18px rgba(79, 70, 229, 0.18);
+  --shadow-sm: 0 2px 8px rgba(2, 6, 23, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(180deg, #0f1724 0%, #071026 100%);
+  color: var(--text-light);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.text-input,
+.form-input,
+.search-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-light);
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  transition: var(--transition-smooth);
+  font-family: inherit;
+}
+
+.text-input::placeholder,
+.form-input::placeholder,
+.search-input::placeholder {
+  color: rgba(148, 163, 184, 0.6);
+}
+
+.text-input:hover,
+.form-input:hover,
+.search-input:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.text-input:focus,
+.form-input:focus,
+.search-input:focus {
+  border-color: rgba(79, 70, 229, 0.8);
+  background: rgba(30, 41, 59, 0.95);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1), inset 0 0 0 1px rgba(79, 70, 229, 0.2);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition-smooth);
+  font-weight: 600;
+}
+
+.submit-btn,
+.update-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.submit-btn:hover:not(:disabled),
+.update-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:active:not(:disabled),
+.update-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-btn:disabled,
+.update-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.edit-btn,
+.delete-btn,
+.cancel-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: var(--transition-fast);
+}
+
+.edit-btn {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.edit-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.delete-btn {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.delete-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.cancel-btn {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-muted);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.cancel-btn:hover {
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.formdiv {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 40px;
+  background: linear-gradient(180deg, rgba(15, 23, 36, 0.95) 0%, rgba(7, 16, 38, 0.98) 100%);
+  border-radius: 16px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.formdiv h2 {
+  text-align: center;
+  margin-bottom: 32px;
+  color: var(--text-light);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field,
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label,
+.form-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.05);
+  transition: var(--transition-fast);
+}
+
+.checkbox-field:hover {
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.checkbox-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ============================================
+   USER LIST STYLING
+   ============================================ */
+
+  animation: slideInUp 0.6s ease-out;
+}
+
+.user-list-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.user-list-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+
+.user-list-subtitle {
+  color: var(--text-gray);
+  font-size: 16px;
+}
+
+.search-box {
+  margin-bottom: 30px;
+}
+
+.search-input {
+  max-width: 400px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ============================================
+   USER CARDS GRID
+   ============================================ */
+
+  margin-bottom: 40px;
+}
+
+.user-card {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 36, 0.9) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+  animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.user-card:hover {
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.user-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.user-card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-light);
+  margin: 0;
+  word-break: break-word;
+}
+
+.terms-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.terms-badge.accepted {
+  background: rgba(134, 239, 172, 0.15);
+  color: var(--success-color);
+  border: 1px solid rgba(134, 239, 172, 0.3);
+}
+
+.terms-badge.pending {
+  background: rgba(252, 165, 165, 0.15);
+  color: var(--error-color);
+  border: 1px solid rgba(252, 165, 165, 0.3);
+}
+
+.user-card-content {
+  margin-bottom: 20px;
+}
+
+.user-info-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.info-label {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+  min-width: 70px;
+}
+
+.info-value {
+  font-size: 14px;
+  color: var(--text-light);
+  word-break: break-all;
+}
+
+.user-card-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.user-card-actions button {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  font-size: 16px;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+
+  color: var(--text-muted);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   MODAL STYLING
+   ============================================ */
+
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+  backdrop-filter: blur(4px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: linear-gradient(180deg, rgba(15, 23, 36, 0.98) 0%, rgba(7, 16, 38, 0.99) 100%);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.3s ease-out;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h3 {
+  font-size: 20px;
+  color: var(--text-light);
+  font-weight: 700;
+  margin: 0;
+}
+
+.modal-close-btn {
+  background: none;
+  color: var(--text-gray);
+  font-size: 24px;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-light);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid var(--border-color);
+  justify-content: flex-end;
+}
+
+.modal-footer button {
+  flex: 1;
+  padding: 12px 20px;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .formdiv {
+    margin: 20px;
+    padding: 24px;
+  }
+
+  .user-list-title {
+    font-size: 24px;
+  }
+
+  .modal-content {
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 480px) {
+  .formdiv {
+    padding: 20px;
+  }
+
+  .user-card {
+    padding: 16px;
+  }
+
+  .user-list-header {
+    margin-bottom: 24px;
+  }
+
+  .user-list-title {
+    font-size: 20px;
+  }
+
+  .user-card-header {
+    flex-direction: column;
+  }
+
+  .user-card-actions {
+    width: 100%;
+  }
+
+  .user-card-actions button {
+    flex: 1;
+  }
+}
